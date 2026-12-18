@@ -2,9 +2,18 @@ public class Product
 {
     private decimal _price;
     private int _stock;
-    
+
     public string Name {get; private set;}
+
     public int Stock => _stock;
+
+    public Product (string name, decimal price, int stock)
+    {
+        Name = name;
+        Price = price;
+        _stock = stock;
+    }
+
     public decimal Price
     {
         get => _price;
@@ -13,6 +22,10 @@ public class Product
             if (value > 0)
             {
                 _price = value;
+            }
+            else
+            {
+               Console.WriteLine("!!!"); 
             }
         }
     }
@@ -23,7 +36,8 @@ public class Product
         {
             _stock -= count;
             return true;
-        } else { return false;}
+        } 
+        else { return false;}
     }
 
     public void PrintInfo()
